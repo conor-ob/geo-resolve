@@ -20,6 +20,7 @@ jobs:
   update:
     name: 📥 Fetch Snapshots and open the PR
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     env:
       BRANCH: chore/data-update
       ALIAS_REMOVALS_LABEL: alias-removals

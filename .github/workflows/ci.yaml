@@ -21,12 +21,12 @@ concurrency:
 
 # Every new job must be added to the gate's `needs:`.
 jobs:
-  # Plans the Node and Package matrices. Node versions: the exact engines.node
-  # minimum, as that is the promise to consumers, then each even major up to
-  # the .nvmrc major. Odd majors are skipped, since they never become LTS.
-  # Renovate moving .nvmrc adds a version, and raising engines.node drops the
-  # old ones. Package runs the tarball on each of those Node versions, and on
-  # the other runtimes with the .nvmrc Node.
+  # Plans the Node and Package matrices from the repo, so neither lists versions or runtimes by hand.
+  # Node versions: the exact engines.node minimum, as that is the promise to consumers, then each even
+  # major up to the .nvmrc major. Odd majors are skipped, since they never become LTS. Renovate moving
+  # .nvmrc adds a version, and raising engines.node drops the old ones. Runtimes: one per script in
+  # smoke/package.json. Package runs the node script on each Node version, and every other script
+  # with the .nvmrc Node.
   plan:
     name: 📋 Plan
     runs-on: ubuntu-latest
@@ -36,6 +36,12 @@ jobs:
       package: ${{ steps.package.outputs.package }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          sparse-checkout: |
+            .nvmrc
+            package.json
+            smoke/package.json
+          sparse-checkout-cone-mode: false
       - name: Node versions
         id: node
         run: |
@@ -53,10 +59,12 @@ jobs:
       - name: Package runtimes
         id: package
         run: |
-          package=$(jq -c --arg nvmrc "$(cut -d. -f1 .nvmrc)" '
-            map({name: "node \(.)", runtime: "node", node: .})
-            + (["bun", "deno", "chromium", "workerd"] | map({name: ., runtime: ., node: $nvmrc}))
-          ' <<<"$VERSIONS")
+          package=$(jq -c --arg nvmrc "$(cut -d. -f1 .nvmrc)" --argjson versions "$VERSIONS" '
+            .scripts | keys_unsorted | map(
+              if . == "node" then $versions[] as $v | {name: "node \($v)", runtime: "node", node: $v}
+              else {name: ., runtime: ., node: $nvmrc} end
+            )
+          ' smoke/package.json)
           echo "Package runtimes: $package"
           echo "package=$package" >> "$GITHUB_OUTPUT"
         env:
@@ -183,26 +191,16 @@ jobs:
       # Outside the workspace
       - name: Install tarball
         run: npm install --no-package-lock --no-save "$RUNNER_TEMP/geo-resolve.tgz"
-      - name: Node
-        if: ${{ matrix.runtime == 'node' }}
-        run: node smoke.js
-      - name: Bun
-        if: ${{ matrix.runtime == 'bun' }}
-        run: bun smoke.js
-      - name: Deno
-        if: ${{ matrix.runtime == 'deno' }}
-        run: deno run smoke.js
       # Built with browser conditions, run in a real browser
       - name: Install Chromium
         if: ${{ matrix.runtime == 'chromium' }}
         run: npx playwright install --with-deps --only-shell chromium
-      - name: Chromium
-        if: ${{ matrix.runtime == 'chromium' }}
-        run: npx vite build && node chromium.js
-      # Built with the Workers conditions, run in workerd, the runtime behind Cloudflare Workers
-      - name: workerd
-        if: ${{ matrix.runtime == 'workerd' }}
-        run: npx vite build --config vite.worker.config.js && npx workerd test workerd.capnp
+      # The runtime's script in smoke/package.json. chromium builds with browser
+      # conditions and workerd with the Workers conditions, then runs the bundle
+      - name: Smoke test
+        run: npm run "$RUNTIME"
+        env:
+          RUNTIME: ${{ matrix.runtime }}
 
   gate:
     name: 🚦 Gate
