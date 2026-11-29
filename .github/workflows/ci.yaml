@@ -55,7 +55,7 @@ jobs:
         run: |
           package=$(jq -c --arg nvmrc "$(cut -d. -f1 .nvmrc)" '
             map({name: "node \(.)", runtime: "node", node: .})
-            + (["bun", "deno", "browser"] | map({name: ., runtime: ., node: $nvmrc}))
+            + (["bun", "deno", "chromium", "workerd"] | map({name: ., runtime: ., node: $nvmrc}))
           ' <<<"$VERSIONS")
           echo "Package runtimes: $package"
           echo "package=$package" >> "$GITHUB_OUTPUT"
@@ -192,10 +192,17 @@ jobs:
       - name: Deno
         if: ${{ matrix.runtime == 'deno' }}
         run: deno run smoke.js
-      # Built with browser conditions, run headless in Node
-      - name: Vite browser bundle
-        if: ${{ matrix.runtime == 'browser' }}
-        run: npx vite build && node dist/smoke.js
+      # Built with browser conditions, run in a real browser
+      - name: Install Chromium
+        if: ${{ matrix.runtime == 'chromium' }}
+        run: npx playwright install --with-deps --only-shell chromium
+      - name: Chromium
+        if: ${{ matrix.runtime == 'chromium' }}
+        run: npx vite build && node chromium.js
+      # Built with the Workers conditions, run in workerd, the runtime behind Cloudflare Workers
+      - name: workerd
+        if: ${{ matrix.runtime == 'workerd' }}
+        run: npx vite build --config vite.worker.config.js && npx workerd test workerd.capnp
 
   gate:
     name: 🚦 Gate
