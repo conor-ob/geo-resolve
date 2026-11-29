@@ -1,8 +1,15 @@
 {
   "name": "geo-resolve-smoke",
   "private": true,
-  "description": "Imports the packed geo-resolve tarball in Node, Bun, Deno, headless Chromium and workerd (ADR-0010). Outside the workspace on purpose, so it sees only what is published.",
+  "description": "Imports the packed geo-resolve tarball in Node, Bun, Deno, headless Chromium and workerd (ADR-0010). Outside the workspace on purpose, so it sees only what is published. Each script is one runtime, and CI's Package matrix has one check per script.",
   "type": "module",
+  "scripts": {
+    "node": "node smoke.js",
+    "bun": "bun smoke.js",
+    "deno": "deno run smoke.js",
+    "chromium": "vite build && node chromium.js",
+    "workerd": "vite build --config vite.worker.config.js && workerd test workerd.capnp"
+  },
   "devDependencies": {
     "playwright": "1.65.1",
     "vite": "8.3.8",

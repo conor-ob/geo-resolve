@@ -23,6 +23,7 @@ jobs:
   version:
     name: 🔖 Version
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     permissions:
       # To push the version PR branch
       contents: write
@@ -70,6 +71,7 @@ jobs:
     needs: version
     if: needs.version.outputs.stage == 'true'
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     environment: npm
     permissions:
       # To push the release tag and create the GitHub release
