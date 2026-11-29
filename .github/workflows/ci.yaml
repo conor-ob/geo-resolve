@@ -133,7 +133,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        runtime: [bun, deno, browser]
+        runtime: [node, bun, deno, browser]
     defaults:
       run:
         working-directory: smoke
@@ -167,6 +167,9 @@ jobs:
       # Outside the workspace
       - name: Install tarball
         run: npm install --no-package-lock --no-save "$RUNNER_TEMP/geo-resolve.tgz"
+      - name: Node
+        if: ${{ matrix.runtime == 'node' }}
+        run: node smoke.js
       - name: Bun
         if: ${{ matrix.runtime == 'bun' }}
         run: bun smoke.js
