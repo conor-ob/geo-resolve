@@ -21,14 +21,42 @@ concurrency:
 
 # Every new job must be added to the gate's `needs:`.
 jobs:
+  # Plans the Node matrix: the exact engines.node minimum, as that is the promise
+  # to consumers, then each even major up to the .nvmrc major. Odd majors are
+  # skipped, since they never become LTS. Renovate moving .nvmrc adds a version,
+  # and raising engines.node drops the old ones.
+  plan:
+    name: 🗺️ Plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      versions: ${{ steps.node.outputs.versions }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Node versions
+        id: node
+        run: |
+          max=$(cut -d. -f1 .nvmrc)
+          min=$(jq -r '.engines.node // empty' package.json | grep -oE '[0-9]+(\.[0-9]+)*' | head -1)
+          min=${min:-$max}
+          versions=$({
+            echo "$min"
+            for ((v = ${min%%.*} + 1; v <= max; v++)); do
+              (( v % 2 == 0 || v == max )) && echo "$v"
+            done
+          } | jq -Rnc '[inputs]')
+          echo "Node versions: $versions"
+          echo "versions=$versions" >> "$GITHUB_OUTPUT"
+
   node:
     name: 🟢 Node (${{ matrix.node }})
+    needs: plan
     runs-on: ubuntu-latest
     timeout-minutes: 15
     strategy:
       fail-fast: false
       matrix:
-        node: ["22", "24", "26"]
+        node: ${{ fromJSON(needs.plan.outputs.versions) }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Install deps
@@ -142,7 +170,7 @@ jobs:
   gate:
     name: 🚦 Gate
     if: always()
-    needs: [node, workflows, iso-codes, smoke]
+    needs: [plan, node, workflows, iso-codes, smoke]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
