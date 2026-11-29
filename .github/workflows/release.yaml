@@ -1,4 +1,4 @@
-name: Release
+name: 🚀 Release
 
 # Changesets drives releases. On every push to main, the version job opens or updates the version PR while changesets
 # are pending. Once that PR is merged, the version on main has no tag yet, so the stage job runs stage-release.sh,
@@ -21,7 +21,7 @@ concurrency:
 
 jobs:
   version:
-    name: Open the version PR or decide whether to stage a release
+    name: 🔖 Version
     runs-on: ubuntu-latest
     permissions:
       # To push the version PR branch
@@ -66,7 +66,7 @@ jobs:
           fi
 
   stage:
-    name: Stage the release on npm
+    name: 🚢 Stage on npm
     needs: version
     if: needs.version.outputs.stage == 'true'
     runs-on: ubuntu-latest

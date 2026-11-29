@@ -1,4 +1,4 @@
-name: Data update
+name: 🗺️ Data update
 
 # The weekly data update (ADR-0008): refresh the Snapshots, rebuild the Data packs and open a PR for review.
 on:
@@ -18,7 +18,7 @@ concurrency:
 
 jobs:
   update:
-    name: Fetch Snapshots and open a data-update PR
+    name: 📥 Fetch Snapshots and open the PR
     runs-on: ubuntu-latest
     env:
       BRANCH: chore/data-update
