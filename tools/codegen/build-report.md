@@ -213,7 +213,6 @@ Every Entity has one English Name, from the Source given for its Kind.
 | CK | Cook Group | Wikidata Q26988 |
 | CK | Hervey Islands | Wikidata Q26988 |
 | CL | Republic of Chile | Wikidata Q298 |
-| CL | República de Chile | Wikidata Q298 |
 | CM | Republic of Cameroon | Wikidata Q1009 |
 | CN | China PR | Wikidata Q148 |
 | CN | Communist China | Wikidata Q148 |
