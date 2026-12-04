@@ -10,7 +10,7 @@ strictPeerDependencies: true
 catalog:
   "@arethetypeswrong/core": 0.18.5
   "@changesets/cli": 3.0.3
-  "@microsoft/api-extractor": 7.60.1
+  "@microsoft/api-extractor": 7.60.2
   "@types/node": ^22
   fast-xml-parser: 5.12.1
   publint: 0.3.25
