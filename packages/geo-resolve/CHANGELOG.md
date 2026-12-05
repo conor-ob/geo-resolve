@@ -1,5 +1,13 @@
 # geo-resolve
 
+## 0.1.4
+
+### Patch Changes
+
+- 94299af: Update the data from the latest Wikidata Snapshot.
+
+  - Removes 1 Alias: "República de Chile" (CL).
+
 ## 0.1.3
 
 ### Patch Changes
