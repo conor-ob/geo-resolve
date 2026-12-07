@@ -430,11 +430,6 @@
   ],
   "wikidataItems": [
     {
-      "country": "AQ",
-      "item": "Q51",
-      "reason": "AQ is also on Q10372207, the Antarctic Treaty area; Q51 is Antarctica"
-    },
-    {
       "country": "CY",
       "item": "Q229",
       "reason": "CY is also on Q644636, the island of Cyprus; Q229 is the Republic of Cyprus, which holds its IOC code"
