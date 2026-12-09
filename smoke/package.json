@@ -11,8 +11,8 @@
     "workerd": "vite build --config vite.worker.config.js && workerd test workerd.capnp"
   },
   "devDependencies": {
-    "playwright": "1.65.1",
-    "vite": "8.4.0",
-    "workerd": "1.20261129.1"
+    "playwright": "1.65.2",
+    "vite": "8.4.1",
+    "workerd": "1.20261201.1"
   }
 }
