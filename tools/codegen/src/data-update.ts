@@ -273,7 +273,7 @@ export function dataUpdatePrBody(
   const snapshots = snapshotSection(snapshotDiff, MAX_BODY_DIFF - warning.length - diff.length);
   return [
     warning,
-    `The weekly data update (ADR-0008) found upstream changes in the ${snapshotsLabel(update)}. Review the changes before merging.\n\n`,
+    `The monthly data update (ADR-0008) found upstream changes in the ${snapshotsLabel(update)}. Review the changes before merging.\n\n`,
     "This branch is rebuilt from main on every run, so put any Overlay or allowlist fixes in a separate PR.\n\n",
     "Check new Aliases for harm (a clash, junk or vandalism), not for their language: a foreign name in an English Locale is kept (ADR-0013). Remove a harmful one through the Overlay, in a separate PR.\n\n",
     changeset === null

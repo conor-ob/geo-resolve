@@ -1,9 +1,9 @@
 name: 🗺️ Data update
 
-# The weekly data update (ADR-0008): refresh the Snapshots, rebuild the Data packs and open a PR for review.
+# The monthly data update (ADR-0008): refresh the Snapshots, rebuild the Data packs and open a PR for review.
 on:
   schedule:
-    - cron: "0 6 * * 1"
+    - cron: "0 6 1 * *"
   workflow_dispatch:
 
 permissions:
