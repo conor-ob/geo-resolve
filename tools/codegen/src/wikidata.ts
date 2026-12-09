@@ -88,7 +88,7 @@ const SparqlResultsSchema = z.object({
 });
 
 /**
- * Serialises SPARQL JSON results with one row per line and each row's variables in query order, so a weekly `fetch`
+ * Serialises SPARQL JSON results with one row per line and each row's variables in query order, so a monthly `fetch`
  * diffs row by row. The rows keep the order the query's `ORDER BY` gave them.
  */
 export function serialiseSparqlResults(

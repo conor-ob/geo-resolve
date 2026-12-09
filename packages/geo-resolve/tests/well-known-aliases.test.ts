@@ -1,7 +1,7 @@
 import { expect, test } from "vite-plus/test";
 import { resolve } from "geo-resolve";
 
-// These Aliases come from the CLDR and Wikidata Snapshots, which the weekly data update regenerates
+// These Aliases come from the CLDR and Wikidata Snapshots, which the monthly data update regenerates
 // (ADR-0008). A Snapshot change once dropped every Alias below without turning CI red (PR #77), so
 // these pin well-known Inputs callers rely on. When an Alias that matters goes missing, add it here.
 test.each([
