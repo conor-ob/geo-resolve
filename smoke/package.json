@@ -12,7 +12,7 @@
   },
   "devDependencies": {
     "playwright": "1.65.2",
-    "vite": "8.4.1",
+    "vite": "8.4.2",
     "workerd": "1.20261207.1"
   }
 }
