@@ -14,7 +14,7 @@ catalog:
   "@types/node": ^22
   fast-xml-parser: 5.12.1
   publint: 0.3.25
-  typescript: 7.0.2
+  typescript: 7.1.2
   vite: npm:@voidzero-dev/vite-plus-core@8.4.4000
   vite-plus: 1.11.0
   zod: 4.6.7
