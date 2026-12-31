@@ -56,7 +56,7 @@ jobs:
       # version PR is merged. stage-release.sh checks again, and also skips a version already on npm.
       - name: Decide whether a release is due
         id: due
-        if: steps.changesets.outputs.hasChangesets == 'false'
+        if: steps.changesets.outputs.has-changesets == 'false'
         run: |
           tag="geo-resolve@$(node -p 'require("./packages/geo-resolve/package.json").version')"
           if git rev-parse --quiet --verify "refs/tags/$tag" >/dev/null; then
