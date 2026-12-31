@@ -215,15 +215,16 @@ Every Entity has one English Name, from the Source given for its Kind.
 | CL | Republic of Chile | Wikidata Q298 |
 | CM | Republic of Cameroon | Wikidata Q1009 |
 | CN | China PR | Wikidata Q148 |
+| CN | Chinese PR | Wikidata Q148 |
+| CN | Chinese People's Republic | Wikidata Q148 |
 | CN | Communist China | Wikidata Q148 |
-| CN | P.R.C. | Wikidata Q148 |
+| CN | Mainland China | Wikidata Q148 |
 | CN | PR China | Wikidata Q148 |
 | CN | PRC | Wikidata Q148 |
 | CN | People's Republic of China | Wikidata Q148 |
 | CN | Red China | Wikidata Q148 |
-| CN | The PRC | Wikidata Q148 |
+| CN | The People's Republic of China | Wikidata Q148 |
 | CN | Zhongguo | Wikidata Q148 |
-| CN | the People's Republic of China | Wikidata Q148 |
 | CO | Republic of Colombia | Wikidata Q739 |
 | CO | The Republic of Colombia | Wikidata Q739 |
 | CR | Republic of Costa Rica | Wikidata Q800 |
@@ -549,8 +550,17 @@ Every Entity has one English Name, from the Source given for its Kind.
 | KP | DPR Korea | Wikidata Q423 |
 | KP | DPRK | Wikidata Q423 |
 | KP | Democratic People's Republic of Korea | Wikidata Q423 |
+| KP | KDPR | Wikidata Q423 |
+| KP | KPDR | Wikidata Q423 |
+| KP | Korean DPR | Wikidata Q423 |
+| KP | Korean Democratic People's Republic | Wikidata Q423 |
+| KP | Korean PDR | Wikidata Q423 |
+| KP | Korean People's Democratic Republic | Wikidata Q423 |
 | KP | N. Korea | Wikidata Q423 |
 | KP | NK | Wikidata Q423 |
+| KP | PDR Korea | Wikidata Q423 |
+| KP | PDRK | Wikidata Q423 |
+| KP | People's Democratic Republic of Korea | Wikidata Q423 |
 | KR | Choson | Wikidata Q884 |
 | KR | Daehan Minguk | Wikidata Q884 |
 | KR | Daehanminguk | Wikidata Q884 |
@@ -567,8 +577,14 @@ Every Entity has one English Name, from the Source given for its Kind.
 | KZ | Qazaqstan | Wikidata Q232 |
 | KZ | Republic of Kazakhstan | Wikidata Q232 |
 | KZ | Republic of Qazaqstan | Wikidata Q232 |
+| LA | LPDR | Wikidata Q819 |
 | LA | Lao PDR | Wikidata Q819 |
 | LA | Lao People's Democratic Republic | Wikidata Q819 |
+| LA | Laotian PDR | Wikidata Q819 |
+| LA | Laotian People's Democratic Republic | Wikidata Q819 |
+| LA | PDR Laos | Wikidata Q819 |
+| LA | PDRL | Wikidata Q819 |
+| LA | People's Democratic Republic of Laos | Wikidata Q819 |
 | LB | Lebanese Republic | Wikidata Q822 |
 | LB | Lubnan | Wikidata Q822 |
 | LB | Republic of Lebanon | Wikidata Q822 |
@@ -615,9 +631,9 @@ Every Entity has one English Name, from the Source given for its Kind.
 | MC | Principato di Monaco | Wikidata Q235 |
 | MC | Principatu de Mu̍negu | Wikidata Q235 |
 | MC | Principauté de Monaco | Wikidata Q235 |
-| MD | Moldavia | Wikidata Q217 |
+| MD | Moldavia | Overlay |
 | MD | Republic of Moldova | Wikidata Q217 |
-| MD | Republica Moldova | Wikidata Q217 |
+| ME | Cernogoria | Wikidata Q236 |
 | ME | Republic of Montenegro | Wikidata Q236 |
 | MF | Collectivity of Saint Martin | Wikidata Q126125 |
 | MF | Saint Martin (France) | Wikidata Q126125 |
@@ -1050,8 +1066,6 @@ A Wikidata Alias or CLDR alternative name that breaks an Alias rule, such as bei
 
 | Entity | Alias | Dropped as |
 | --- | --- | --- |
-| AD | AD | a code of AD |
-| AD | AND | a code of AD |
 | AE | AE | a code of AE |
 | AE | ARE | a code of AE |
 | AE | UAE | a code of AE |
@@ -1070,7 +1084,6 @@ A Wikidata Alias or CLDR alternative name that breaks an Alias rule, such as bei
 | AO | AGO | a code of AO |
 | AO | ANG | a code of AO |
 | AO | AO | a code of AO |
-| AO | Ꜵ | removed by the Overlay: a lone Latin ligature (U+A734), not a name, from a multilingual (mul) Wikidata alias |
 | AQ | AQ | a code of AQ |
 | AQ | ATA | a code of AQ |
 | AR | AR | a code of AR |
@@ -1386,7 +1399,7 @@ A Wikidata Alias or CLDR alternative name that breaks an Alias rule, such as bei
 | LR | LBR | a code of LR |
 | LR | LR | a code of LR |
 | LS | LES | a code of LS |
-| LS | ls | a code of LS |
+| LS | LS | a code of LS |
 | LT | LR | a code of LR |
 | LT | LT | a code of LT |
 | LT | LTU | a code of LT |

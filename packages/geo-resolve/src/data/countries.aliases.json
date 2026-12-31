@@ -284,15 +284,16 @@
   ],
   "CN": [
     "China PR",
+    "Chinese PR",
+    "Chinese People's Republic",
     "Communist China",
-    "P.R.C.",
+    "Mainland China",
     "PR China",
     "PRC",
     "People's Republic of China",
     "Red China",
-    "The PRC",
-    "Zhongguo",
-    "the People's Republic of China"
+    "The People's Republic of China",
+    "Zhongguo"
   ],
   "CO": [
     "Republic of Colombia",
@@ -756,8 +757,17 @@
     "DPR Korea",
     "DPRK",
     "Democratic People's Republic of Korea",
+    "KDPR",
+    "KPDR",
+    "Korean DPR",
+    "Korean Democratic People's Republic",
+    "Korean PDR",
+    "Korean People's Democratic Republic",
     "N. Korea",
-    "NK"
+    "NK",
+    "PDR Korea",
+    "PDRK",
+    "People's Democratic Republic of Korea"
   ],
   "KR": [
     "Choson",
@@ -784,8 +794,14 @@
     "Republic of Qazaqstan"
   ],
   "LA": [
+    "LPDR",
     "Lao PDR",
-    "Lao People's Democratic Republic"
+    "Lao People's Democratic Republic",
+    "Laotian PDR",
+    "Laotian People's Democratic Republic",
+    "PDR Laos",
+    "PDRL",
+    "People's Democratic Republic of Laos"
   ],
   "LB": [
     "Lebanese Republic",
@@ -859,10 +875,10 @@
   ],
   "MD": [
     "Moldavia",
-    "Republic of Moldova",
-    "Republica Moldova"
+    "Republic of Moldova"
   ],
   "ME": [
+    "Cernogoria",
     "Republic of Montenegro"
   ],
   "MF": [

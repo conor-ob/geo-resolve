@@ -558,12 +558,14 @@
       "reason": "ISO 3166-1 has no Country entry for Kosovo (ISO 3166-2 lists it as the Serbian Subdivision RS-KM), but CLDR lists it as the region XK, and the IOC and FIFA both code it KOS as a peer of Countries (ADR-0012)"
     }
   ],
-  "removedAliases": [
+  "addedAliases": [
     {
-      "entity": "AO",
-      "alias": "Ꜵ",
-      "reason": "a lone Latin ligature (U+A734), not a name, from a multilingual (mul) Wikidata alias"
-    },
+      "entity": "MD",
+      "alias": "Moldavia",
+      "reason": "a common older English name of the Country, which Wikidata no longer lists as an Alias"
+    }
+  ],
+  "removedAliases": [
     {
       "entity": "CD",
       "alias": "Congo",
