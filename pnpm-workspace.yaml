@@ -12,7 +12,7 @@ catalog:
   "@changesets/cli": 3.2.0
   "@microsoft/api-extractor": 7.61.2
   "@types/node": ^22
-  fast-xml-parser: 5.12.1
+  fast-xml-parser: 5.12.2
   publint: 0.3.25
   typescript: 7.1.2
   vite: npm:@voidzero-dev/vite-plus-core@8.4.5000
